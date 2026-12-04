@@ -16,7 +16,10 @@ http.createServer((req, res) => {
   if (!f.startsWith(DIST)) { res.writeHead(403); return res.end(); }
   fs.readFile(f, (err, buf) => {
     if (err) { res.writeHead(404, { 'Content-Type': TYPES['.html'] }); return res.end(fs.readFileSync(path.join(DIST, '404.html'))); }
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
+    // même politique de sécurité (CSP) qu'en ligne, lue dans dist/_headers (sans la redirection https)
+    let csp = ''; try { csp = (fs.readFileSync(path.join(DIST, '_headers'), 'utf8').match(/Content-Security-Policy: (.+)/) || [])[1] || ''; } catch (_) {}
+    const h = { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }; if (csp) h['Content-Security-Policy'] = csp.replace(/; upgrade-insecure-requests/, '');
+    res.writeHead(200, h);
     res.end(buf);
   });
 }).listen(PORT, () => console.log(`Site local : http://localhost:${PORT}`));

@@ -2,6 +2,7 @@
 // avec titre, description, balises Open Graph, données structurées, sitemap, robots.txt et llms.txt.
 // Usage : node build.mjs
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PAGES, NOT_FOUND } from './src/pages.mjs';
@@ -206,6 +207,36 @@ ${PAGES.filter(p => p.key !== 'mentions').map(p => `- [${p.crumb}](${abs(p.path)
 - [Mentions légales](${abs('/mentions-legales/')})
 `);
 write('llms-full.txt', `# TOP Digital · texte intégral du site (${SITE})\n\n` + PAGES.map(p => `# ${p.crumb}\nURL : ${abs(p.path)}\n\n${pageText(p)}`).join('\n\n---\n\n') + '\n');
+
+// security.txt : comment signaler une faille (RFC 9116), valable un an
+write('.well-known/security.txt', `# Signaler une faille de sécurité sur le site de TOP Digital
+Contact: mailto:${CFG.email}
+Expires: ${new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10)}T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: ${SITE}/.well-known/security.txt
+`);
+
+// _headers : politique de sécurité du contenu (CSP). Les scripts intégrés à la page sont autorisés
+// par leur empreinte exacte, calculée ici à chaque build : aucun autre script ne peut s'exécuter.
+{
+  const hashes = new Set();
+  const scan = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name);
+    if (f.isDirectory()) { if (f.name !== 'assets') scan(p); continue; }
+    if (!f.name.endsWith('.html')) continue;
+    for (const m of fs.readFileSync(p, 'utf8').matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g))
+      hashes.add(`'sha256-${crypto.createHash('sha256').update(m[1], 'utf8').digest('base64')}'`); } };
+  scan(DIST);
+  const csp = [
+    "default-src 'self'",
+    `script-src 'self' ${[...hashes].join(' ')} https://cdnjs.cloudflare.com`.replace(/  +/g, ' '),
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com data:",
+    "img-src 'self' data: blob:", "media-src 'self'", "connect-src 'self'", "manifest-src 'self'",
+    "worker-src 'none'", "frame-src 'none'", "object-src 'none'", "base-uri 'self'", "form-action 'self'",
+    "frame-ancestors 'none'", 'upgrade-insecure-requests'
+  ].join('; ');
+  write('_headers', `# Genere par build.mjs : ne pas modifier a la main.\n/*\n  Content-Security-Policy: ${csp}\n`);
+}
 
 // fichier de vérification IndexNow (Bing, Yandex, Seznam…) si une clé est fournie
 if (CFG.indexNowKey) write(`${CFG.indexNowKey}.txt`, CFG.indexNowKey);

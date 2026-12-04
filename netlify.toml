@@ -1,32 +1,41 @@
-# Déploiement Netlify : le site est généré dans dist/ par build.mjs (aucune dépendance à installer).
+# TOP Digital : configuration Netlify.
+# Le site est généré dans dist/ par build.mjs (Node, aucune dépendance nécessaire en ligne).
+# La politique de sécurité du contenu (CSP) est générée par le build dans dist/_headers.
 [build]
   command = "node build.mjs"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
+  # sharp (outil local de génération d'images) n'est pas utile en ligne : on ne l'installe pas
+  NPM_FLAGS = "--omit=dev"
 
-# Ancienne adresse sans « www » → adresse principale (à adapter au domaine réel)
-# [[redirects]]
-#   from = "https://topdigital.bf/*"
-#   to = "https://www.topdigital.bf/:splat"
-#   status = 301
-#   force = true
-
+# ---- Limitation du nombre de requêtes (anti-robots, anti-inondation) ----
+# Au-delà de 240 requêtes par minute depuis une même adresse IP, Netlify répond 429 (trop de requêtes).
+# Une visite normale en génère environ 20 à 40 ; le seuil reste large pour les réseaux mobiles partagés.
+# Les adresses inexistantes affichent automatiquement dist/404.html.
 [[redirects]]
   from = "/*"
-  to = "/404.html"
-  status = 404
+  to = "/:splat"
+  status = 200
+    [redirects.rate_limit]
+    window_limit = 240
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
 
+# ---- En-têtes de sécurité ----
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    X-Frame-Options = "SAMEORIGIN"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), hid=(), midi=(), magnetometer=(), gyroscope=(), accelerometer=(), display-capture=(), browsing-topics=()"
+    X-Permitted-Cross-Domain-Policies = "none"
 
+# ---- Cache ----
 # JS et CSS portent un numéro de version (?v=) : cache long sans risque
 [[headers]]
   for = "/assets/js/*"
