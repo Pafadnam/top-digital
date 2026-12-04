@@ -16,6 +16,7 @@ Chaque version publiée porte une étiquette (onglet **Tags** sur GitHub) :
 | `v1.3` | Sécurité : CSP, HSTS, limitation des requêtes, protection des formulaires |
 | `v2.0` | Refonte : 13 pages indexables, référencement Google et IA, intro 3D avec voix off, mode maintenance |
 | `v2.1` | Intro en hologramme 3D (WebGL) calée sur une voix off de 16 s, maquettes interactives des réalisations |
+| `v2.2` | Intro sans écran d'accueil (démarre seule, la voix suit au premier geste), six maquettes refaites façon sites primés : photos réelles libres de droit, défilement en profondeur, galerie 3D, nouveau projet d'architectes |
 
 Pour voir une ancienne version : sur GitHub, choisissez l'étiquette dans le menu des branches, ou en local `git checkout v1.3` (puis `git checkout main` pour revenir).
 

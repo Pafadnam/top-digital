@@ -298,6 +298,8 @@ function fitMocks(scope=document){ $$('.vp-wrap',scope).forEach(w=>{ if(!w._ro){
 
 /* =============== work data =============== */
 const WORK=[
+ {id:'archi',cat:'web',tag:'Concept',title:'Atelier Latérite · architectes',meta:['Site d\'agence','Galerie 3D au défilement'],vars:'--c1:#A9461D;--c2:#EEE9E1',kind:'site',
+  desc:'Le site d\'un cabinet d\'architectes : grandes photos qui s\'ouvrent au défilement, projets en galerie 3D, méthode racontée pas à pas et demande de rendez-vous guidée.',pts:['Images qui s\'agrandissent au défilement','Galerie de projets en 3D','Prise de rendez-vous guidée']},
  {id:'top3d',cat:'web',tag:'Projet interne',real:true,title:'TOP 3D Studio',meta:['Site portfolio','Galerie plein écran'],vars:'--c1:#0E2A6B;--c2:#111418;--c3:#1C2230;--c4:#E9E4DA;--c5:#C8A46A;--c6:#2A3140',kind:'word',word:'TOP 3D<br>STUDIO',
   desc:'Un site portfolio aux images plein écran : une galerie filtrable par type de projet, une navigation fluide sur téléphone et un contact WhatsApp toujours visible.',pts:['Galerie de rendus plein écran','Filtres par type de projet','Contact WhatsApp intégré']},
  {id:'baobab',cat:'web',tag:'Concept',title:'Restaurant Le Baobab',meta:['Site vitrine','Réservation WhatsApp'],vars:'--c1:#7A2E12;--c2:#FFF8EE;--c3:#3B2416;--c4:#F6E7CF;--c5:#E07A2C;--c6:#F0E1C8',kind:'site',
@@ -308,10 +310,13 @@ const WORK=[
   desc:'L\'identité d\'une épicerie fine en ligne : logo, palette, emballages et boutique avec paiement mobile.',pts:['Logo et palette','Étiquettes et emballages','Boutique avec paiement mobile']},
  {id:'mangue',cat:'motion',tag:'Concept',title:'Spot « Saison des mangues »',meta:['Motion design','Format réseaux 15 s'],vars:'--c1:#0A3FC2;--c2:#0A1E52',kind:'video',
   desc:'Une vidéo animée de 15 secondes pour annoncer l\'arrivée d\'un produit de saison sur Facebook et Instagram.',pts:['Format vertical et carré','Sous-titres intégrés','Logo animé en fin de vidéo']},
- {id:'lumiere',cat:'gfx',tag:'Concept',title:'Clinique Lumière',meta:['Campagne graphique','Affiches et réseaux'],vars:'--c1:#0E3B5C;--c2:#F4FAFF;--c3:#0E6BA8;--c4:#FFFFFF;--c5:#2EC4B6;--c6:#DDEFFB',kind:'site',
-  desc:'Une campagne de sensibilisation : affiches, visuels pour les réseaux sociaux et une page de prise de rendez-vous.',pts:['Affiches A3 et A2','Série de publications','Page de rendez-vous']}
+ {id:'lumiere',cat:'web',tag:'Concept',title:'Clinique Lumière',meta:['Site de clinique','Rendez-vous en ligne'],vars:'--c1:#0E3B5C;--c2:#F4FAFF;--c3:#0E6BA8;--c4:#FFFFFF;--c5:#2EC4B6;--c6:#DDEFFB',kind:'site',
+  desc:'Le site d\'une clinique : rendez-vous en ligne avec créneaux libres, spécialités, équipe médicale et tarifs affichés clairement.',pts:['Rendez-vous en trois choix','Spécialités et médecins','Tarifs transparents']}
 ];
-function shotHTML(w,p){ const id=p+w.id;
+// vignettes photo des maquettes interactives (aucun texte posé sur l'image)
+const SHOT_IMG={archi:['archi/hero','atelier-laterite.bf'],top3d:['top3d/living','top3dstudio.bf',1],baobab:['baobab/hero','lebaobab.bf'],awa:['awa/a1','awak.photo',1],lumiere:['lumiere/hero','cliniquelumiere.bf'],koro:['koro/hero','koro.bf']};
+function shotHTML(w,p){ const id=p+w.id, s=SHOT_IMG[w.id];
+  if(s) return `<div class="mk-br pshot${s[2]?' dark':''}"><div class="mk-bar"><i></i><i></i><i></i><span>${s[1]}</span></div><img src="/assets/img/demos/${s[0]}.webp" alt="" loading="lazy" decoding="async"></div>`;
   if(w.id==='top3d') return vp(browserMock(MOCK.top3d(id),'top3dstudio.bf',true));
   if(w.id==='baobab') return vp(browserMock(MOCK.baobabSite(id),'lebaobab.bf'));
   if(w.id==='awa') return vp(MOCK.awa(id));
@@ -324,7 +329,7 @@ function hydrateWork(scope){ $$('.wcard[data-id]',scope).forEach(c=>{ const sh=$
 function initFilters(scope){ const f=$('#filters',scope); if(!f) return; f.addEventListener('click',e=>{const b=e.target.closest('.filt'); if(!b) return; $$('.filt',f).forEach(x=>x.setAttribute('aria-pressed',x===b)); const v=b.dataset.f; $$('#allWork .wcard',scope).forEach(c=>c.classList.toggle('hid',v!=='all'&&c.dataset.cat!==v));}); }
 // maquettes interactives : chargées seulement quand un visiteur en ouvre une
 window.TD_ILL=ILL;
-const LIVE=new Set(['top3d','baobab','awa','lumiere','koro']);
+const LIVE=new Set(['archi','top3d','baobab','awa','lumiere','koro']);
 const VER=((document.querySelector('script[src*="/assets/js/app.js"]')||{}).src||'').split('v=')[1]||'';
 let demosP=null;
 function loadDemos(){ if(window.TDDemos) return Promise.resolve(); if(demosP) return demosP;
@@ -477,7 +482,8 @@ function voiceStop(fade){ const el=VOICE.el; if(!el) return; if(!fade){ try{el.p
 function endIntro(){ if(intro.classList.contains('done')) return; intro.classList.add('done'); body.classList.remove('lock'); sstore.set('td-intro','1'); voiceStop(true); introRun&&introRun.outro&&introRun.outro(); setTimeout(()=>{ introRun&&(introRun.stop=true); intro.hidden=true; },1150); window.dispatchEvent(new Event('td-intro-end')); }
 $('#skipIntro').addEventListener('click',endIntro);
 $('#introEnter').addEventListener('click',endIntro);
-$('#introMute').addEventListener('click',()=>{ VOICE.muted=!VOICE.muted; if(VOICE.el) VOICE.el.muted=VOICE.muted; const b=$('#introMute'); b.setAttribute('aria-pressed',VOICE.muted); $('span',b).textContent=VOICE.muted?'Activer le son':'Couper le son'; $('use',b).setAttribute('href',VOICE.muted?'#i-mute':'#i-vol'); });
+function sndUI(){ const b=$('#introMute'), off=!VOICE.on||VOICE.muted; b.setAttribute('aria-pressed',off); b.setAttribute('aria-label',off?'Activer le son':'Couper le son'); $('use',b).setAttribute('href',off?'#i-mute':'#i-vol'); b.classList.toggle('wait',!VOICE.on); }
+$('#introMute').addEventListener('click',e=>{ e.stopPropagation(); if(!VOICE.on){ VOICE.muted=false; VOICE.wake&&VOICE.wake(); return; } VOICE.muted=!VOICE.muted; if(VOICE.el) VOICE.el.muted=VOICE.muted; sndUI(); });
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&intro&&!intro.hidden&&!intro.classList.contains('done')) endIntro(); });
 let introRun=null, HOLO=null;
 
@@ -569,7 +575,7 @@ function holoInit(T,cv,N){
 async function playIntro(){
   intro.hidden=false; intro.classList.remove('done','started'); body.classList.add('lock');
   $$('#introChips span').forEach(s=>s.classList.remove('in')); $('#introEnter').classList.remove('in');
-  const gate=$('#introGate'); gate.classList.remove('out'); gate.hidden=false; $('#introMute').hidden=true;
+  VOICE.on=false; sndUI();
   $('#introCap').textContent=''; $('#introSub').textContent=''; $('#introBar').style.transform='scaleX(0)';
   if(introRun) introRun.stop=true; const run={stop:false}; introRun=run;
   let T; try{ T=await Promise.race([load3D(),new Promise((_,rej)=>setTimeout(rej,6000))]); }catch(_){ T=null; }
@@ -579,7 +585,6 @@ async function playIntro(){
   if(!HOLO||run.stop){ if(!run.stop) endIntro(); return; }   // pas de WebGL : on montre directement le site
   const H=HOLO, sm=SMALL();
   if(!H.shapes) H.shapes={
-    cloud:holoSphere(H.N,1.15),
     logo:holoSample(o=>paintLogo(o,holoBox(.62,.98)),.28,H.N),
     site:holoSample(o=>paintBrowser(o,holoBox(.96,.9)),.22,H.N),
     id:holoSample(o=>paintText(o,holoBox(.7,.85),'Aa'),.3,H.N),
@@ -598,8 +603,8 @@ async function playIntro(){
     for(const a of Object.values(H.at)) a.needsUpdate=true;
     U.uProg.value=0; morphT=performance.now(); morphDur=dur; U.uSwirl.value=RM?0:swirl; U.uGlitch.value=RM?0:glitch;
     spin=RM?0:(Math.random()<.5?-1:1)*.9; sceneAt=performance.now(); }
-  // état de départ : nuage sphérique qui tourne lentement derrière l'écran d'accueil
-  H.A.set(S.burst.pos); H.CA.set(S.burst.col); H.B.set(S.burst.pos); H.CB.set(S.burst.col); U.uProg.value=1; morph('cloud',{dur:2.4,swirl:.2,glitch:0});
+  // état de départ : particules dispersées tout autour, elles convergent sur le logo dès la première seconde
+  H.A.set(S.burst.pos); H.CA.set(S.burst.col); H.B.set(S.burst.pos); H.CB.set(S.burst.col); U.uProg.value=1;
   const cap=$('#introCap'), sub=$('#introSub');
   function say(t,s){ cap.classList.add('out'); sub.classList.add('out'); setTimeout(()=>{ if(run.stop) return; cap.textContent=t; sub.textContent=s||''; if(t) cap.classList.remove('out'); if(s) sub.classList.remove('out'); },300); }
   const chips=on=>$$('#introChips span').forEach((s,i)=>setTimeout(()=>s.classList.toggle('in',on),on?150+i*140:0));
@@ -614,14 +619,18 @@ async function playIntro(){
   run.outro=()=>{ chips(false); morph('burst',{dur:1.1,swirl:1,glitch:1.5}); };
   let meta=DEF_META, cues=[], ci=0, t0=0, clockAt=0, ended=false;
   function now(){ const el=VOICE.el; if(VOICE.on&&el&&!el.paused&&el.currentTime>0) return el.currentTime; return (performance.now()-t0)/1000; }
-  function start(withVoice){ if(t0) return; meta=VOICE.meta||DEF_META; cues=meta.cues.slice().sort((a,b)=>a.t-b.t);
-    VOICE.on=false;
-    if(withVoice){ try{ const el=VOICE.el||(VOICE.el=new Audio()); el.preload='auto'; el.src=meta.src; el.muted=VOICE.muted; el.currentTime=0;
-      const p=el.play(); VOICE.on=true; if(p) p.catch(()=>{ VOICE.on=false; $('#introMute').hidden=true; }); }catch(_){ VOICE.on=false; } }   // lancé dans le clic (iOS)
-    $('#introMute').hidden=!VOICE.on; t0=performance.now(); ci=0; gate.classList.add('out'); intro.classList.add('started'); setTimeout(()=>{ gate.hidden=true; },700); }
+  // la présentation démarre seule. La voix aussi si le navigateur l'autorise ; sinon elle rejoint
+  // la présentation au premier geste du visiteur (clic, touche, toucher), calée sur l'instant en cours.
+  function playVoice(at){ try{ const el=VOICE.el||(VOICE.el=new Audio()); el.preload='auto'; if(!el.src.endsWith(meta.src)) el.src=meta.src; el.muted=VOICE.muted; el.currentTime=at;
+      const p=el.play(); if(p&&p.then) p.then(()=>{ if(run.stop||intro.classList.contains('done')){ el.pause(); return; } VOICE.on=true; sndUI(); unhook(); }).catch(()=>{ VOICE.on=false; sndUI(); }); }catch(_){ VOICE.on=false; sndUI(); } }
+  const wake=e=>{ if(e&&e.target&&e.target.closest&&e.target.closest('#skipIntro,#introEnter')) return; if(VOICE.on||run.stop||ended||intro.classList.contains('done')) return; const t=now(); if(t<meta.dur-.6) playVoice(Math.max(0,t)); };
+  const EV=['pointerdown','keydown','touchend']; function unhook(){ EV.forEach(n=>removeEventListener(n,wake,true)); }
+  VOICE.wake=()=>wake(null);
+  function start(){ if(t0) return; meta=VOICE.meta||DEF_META; cues=meta.cues.slice().sort((a,b)=>a.t-b.t);
+    VOICE.on=false; t0=performance.now(); ci=0; intro.classList.add('started'); playVoice(0); EV.forEach(n=>addEventListener(n,wake,true)); }
   await voiceMeta;
-  $('#introStart').onclick=()=>start(true); $('#introSilent').onclick=()=>start(false);
-  if(!run.stop) setTimeout(()=>{ try{ $('#introStart').focus({preventScroll:true}); }catch(_){} },300);
+  if(run.stop) return;
+  start();
   // cadrage : l'hologramme occupe la bande 7 %–60 % de la hauteur, les textes sont dessous
   function layout(){ const w=innerWidth, h=innerHeight; H.R.setSize(w,h,false); H.cam.aspect=w/h; H.cam.updateProjectionMatrix();
     const vh=2*6.4*Math.tan(19*Math.PI/180), vw=vh*w/h; const sc=Math.min(.53*vh/2.55,.9*vw/2.7);
@@ -629,7 +638,7 @@ async function playIntro(){
   layout(); const onR=()=>{ if(!run.stop) layout(); }; addEventListener('resize',onR,{passive:true});
   let yaw=0, pit=0, last=performance.now(), fl=1;
   (function frame(nowMs){
-    if(run.stop){ removeEventListener('resize',onR); return; }
+    if(run.stop){ removeEventListener('resize',onR); unhook(); return; }
     const dt=Math.min(.05,(nowMs-last)/1000); last=nowMs; U.uT.value+=dt;
     // minuterie calée sur la voix : chaque forme apparaît pile sur son mot
     if(t0){ const t=now(); while(ci<cues.length&&t>=cues[ci].t){ const sc=SCN[cues[ci].scene]; if(sc){ morph(sc.sh,sc.o||{}); say(sc.t,sc.s); chips(!!sc.chips); if(sc.enter) setTimeout(()=>{ if(!run.stop) $('#introEnter').classList.add('in'); },500); } ci++; }
