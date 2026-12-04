@@ -1,40 +1,32 @@
 {
   "voice": "fr-FR-VivienneMultilingualNeural",
-  "lines": [
+  "src": "/assets/audio/intro/voix.mp3",
+  "dur": 15.74,
+  "text": "TOP Digital, votre image au top du digital ! Des sites internet rapides, livrés en sept jours, une identité qui marque les esprits, des visuels et des vidéos qui captent l'attention. Prix clairs, délais tenus, un seul interlocuteur : bienvenue chez TOP Digital.",
+  "cues": [
     {
-      "src": "/assets/audio/intro/01.mp3",
-      "dur": 7.25,
-      "text": "Bienvenue chez TOP Digital, votre agence digitale à Ouagadougou. Ici, votre image prend vie."
+      "scene": "logo",
+      "t": 0.0
     },
     {
-      "src": "/assets/audio/intro/02.mp3",
-      "dur": 6.58,
-      "text": "Nous créons des sites internet élégants et rapides, pensés pour le téléphone, et livrés en sept jours."
+      "scene": "site",
+      "t": 3.69
     },
     {
-      "src": "/assets/audio/intro/03.mp3",
-      "dur": 7.3,
-      "text": "Nous donnons à votre marque une identité forte : un logo, des couleurs, une signature que l'on reconnaît au premier regard."
+      "scene": "id",
+      "t": 6.28
     },
     {
-      "src": "/assets/audio/intro/04.mp3",
-      "dur": 6.1,
-      "text": "Affiches, flyers, publications pour vos réseaux sociaux : des visuels qui arrêtent le regard."
+      "scene": "gfx",
+      "t": 8.08
     },
     {
-      "src": "/assets/audio/intro/05.mp3",
-      "dur": 4.99,
-      "text": "Et pour captiver votre public, des vidéos animées qui racontent votre histoire."
+      "scene": "trust",
+      "t": 10.76
     },
     {
-      "src": "/assets/audio/intro/06.mp3",
-      "dur": 8.04,
-      "text": "Des délais tenus, des prix clairs, un seul interlocuteur. Avec TOP Digital, vous avancez en confiance."
-    },
-    {
-      "src": "/assets/audio/intro/07.mp3",
-      "dur": 6.74,
-      "text": "Votre image, au top du digital. Entrez, et découvrez tout ce que nous pouvons créer pour vous."
+      "scene": "end",
+      "t": 13.6
     }
   ]
 }

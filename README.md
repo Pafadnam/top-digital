@@ -15,6 +15,7 @@ Chaque version publiée porte une étiquette (onglet **Tags** sur GitHub) :
 | `v1.2` | Validation Google Search Console |
 | `v1.3` | Sécurité : CSP, HSTS, limitation des requêtes, protection des formulaires |
 | `v2.0` | Refonte : 13 pages indexables, référencement Google et IA, intro 3D avec voix off, mode maintenance |
+| `v2.1` | Intro en hologramme 3D (WebGL) calée sur une voix off de 16 s, maquettes interactives des réalisations |
 
 Pour voir une ancienne version : sur GitHub, choisissez l'étiquette dans le menu des branches, ou en local `git checkout v1.3` (puis `git checkout main` pour revenir).
 
@@ -25,7 +26,7 @@ Pour voir une ancienne version : sur GitHub, choisissez l'étiquette dans le men
 | `src/pages/` | Contenu de chaque page |
 | `src/pages.mjs` | Titre, description et adresse de chaque page |
 | `src/layout.html`, `src/partials/` | Gabarit commun : en-tête, pied de page, intro, maintenance |
-| `assets/` | CSS, JavaScript, images, audio (voix off de l'intro dans `assets/audio/intro/`) |
+| `assets/` | CSS, JavaScript, images, audio (voix off de l'intro dans `assets/audio/intro/`) ; `demos.js` et `demos.css` : maquettes interactives, chargées à la demande |
 | `site.config.json` | Adresse du site, coordonnées, validation Google, mode maintenance |
 | `build.mjs` | Génère le site complet dans `dist/` |
 | `tools/` | Aperçu local, contrôle SEO, images, voix off, maintenance |
@@ -39,7 +40,7 @@ Pour voir une ancienne version : sur GitHub, choisissez l'étiquette dans le men
 | `npm run serve` | Aperçu local sur http://localhost:4321 |
 | `npm run check` | Contrôle SEO de toutes les pages |
 | `npm run maintenance:on` / `npm run maintenance:off` | Active ou retire le message de maintenance |
-| `python tools/make-voice.py` | Régénère la voix off de l'intro |
+| `python tools/make-voice.py` | Régénère la voix off de l'intro (une prise, avec l'instant de chaque changement d'hologramme) |
 
 ## Hébergement
 
