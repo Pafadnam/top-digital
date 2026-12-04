@@ -58,4 +58,4 @@ Les inscriptions et demandes de devis avec e-mail arrivent dans Netlify → **Fo
 - **Formulaires** : champ piège pour les robots, délais minimum, nombre d'envois limité, champs nettoyés ; Netlify filtre aussi le spam.
 - `/.well-known/security.txt` indique comment signaler une faille.
 
-Contact : topdigital226@gmail.com · WhatsApp +226 01 21 71 81
+Contact : contact@topdigital226.com · WhatsApp +226 01 21 71 81
