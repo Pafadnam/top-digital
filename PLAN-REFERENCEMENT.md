@@ -126,9 +126,9 @@ Demandez-moi de les rédiger et de les ajouter au site : il suffit de créer la 
 | `npm run maintenance:on -- "15 décembre"` | Idem, avec une date de retour |
 | `npm run maintenance:off` | Remet le site normal |
 
-Après chaque commande, publiez à nouveau le dossier `dist/` sur Netlify. Pendant la maintenance, ajoutez `?apercu` à l’adresse (par exemple `https://topdigital226.netlify.app/?apercu`) pour voir le vrai site.
+Après chaque commande, publiez à nouveau le dossier `dist/` sur Netlify. Pendant la maintenance, ajoutez `?apercu` à l’adresse (par exemple `https://topdigital226.com/?apercu`) pour voir le vrai site.
 Le titre et le message se modifient dans `site.config.json` (rubrique `maintenance`). Ne laissez pas la maintenance active plus de quelques jours.
 
 ## Adresse actuelle
 
-Le site est configuré pour `https://topdigital226.netlify.app`. Vous pouvez dès maintenant l’inscrire dans Google Search Console (propriété « Préfixe d’URL ») et Bing Webmaster Tools. Quand vous achèterez un domaine, changez `siteUrl` dans `site.config.json`, régénérez, puis ajoutez le domaine dans Netlify : l’ancienne adresse sera redirigée automatiquement.
+Le site est en ligne sur `https://topdigital226.com` (domaine acheté chez Cloudflare le 4 décembre 2026, DNS : A `@` → 75.2.60.5 et CNAME `www` → topdigital226.netlify.app, en « DNS only »). L’ancienne adresse `topdigital226.netlify.app` est redirigée en 301 par `netlify.toml`. À faire dans Search Console : ajouter la propriété `https://topdigital226.com/`, envoyer `sitemap.xml`, puis utiliser « Changement d’adresse » depuis l’ancienne propriété.

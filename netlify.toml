@@ -10,6 +10,14 @@
   # sharp (outil local de génération d'images) n'est pas utile en ligne : on ne l'installe pas
   NPM_FLAGS = "--omit=dev"
 
+# ---- Adresse unique : l'ancienne adresse Netlify renvoie vers le nom de domaine ----
+# (www et http sont déjà redirigés par Netlify vers https://topdigital226.com)
+[[redirects]]
+  from = "https://topdigital226.netlify.app/*"
+  to = "https://topdigital226.com/:splat"
+  status = 301
+  force = true
+
 # ---- Limitation du nombre de requêtes (anti-robots, anti-inondation) ----
 # Au-delà de 240 requêtes par minute depuis une même adresse IP, Netlify répond 429 (trop de requêtes).
 # Une visite normale en génère environ 20 à 40 ; le seuil reste large pour les réseaux mobiles partagés.

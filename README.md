@@ -2,7 +2,7 @@
 
 Site de l'agence **TOP Digital**, agence digitale à Ouagadougou (sites internet, identité visuelle, création graphique, motion design).
 
-En ligne : https://topdigital226.netlify.app
+En ligne : https://topdigital226.com (domaine chez Cloudflare, site hébergé chez Netlify)
 
 ## Versions
 
