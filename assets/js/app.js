@@ -621,13 +621,22 @@ async function playIntro(){
   function now(){ const el=VOICE.el; if(VOICE.on&&el&&!el.paused&&el.currentTime>0) return el.currentTime; return (performance.now()-t0)/1000; }
   // la présentation démarre seule. La voix aussi si le navigateur l'autorise ; sinon elle rejoint
   // la présentation au premier geste du visiteur (clic, touche, toucher), calée sur l'instant en cours.
-  function playVoice(at){ try{ const el=VOICE.el||(VOICE.el=new Audio()); el.preload='auto'; if(!el.src.endsWith(meta.src)) el.src=meta.src; el.muted=VOICE.muted; el.currentTime=at;
-      const p=el.play(); if(p&&p.then) p.then(()=>{ if(run.stop||intro.classList.contains('done')){ el.pause(); return; } VOICE.on=true; sndUI(); unhook(); }).catch(()=>{ VOICE.on=false; sndUI(); }); }catch(_){ VOICE.on=false; sndUI(); } }
-  const wake=e=>{ if(e&&e.target&&e.target.closest&&e.target.closest('#skipIntro,#introEnter')) return; if(VOICE.on||run.stop||ended||intro.classList.contains('done')) return; const t=now(); if(t<meta.dur-.6) playVoice(Math.max(0,t)); };
-  const EV=['pointerdown','keydown','touchend']; function unhook(){ EV.forEach(n=>removeEventListener(n,wake,true)); }
+  // Mobile (iOS, Android) : play() doit être appelé tout de suite dans le geste, avant tout réglage de
+  // position (sur iPhone, changer currentTime avant le chargement échoue et bloquait la lecture).
+  // On se cale ensuite sur l'instant de la présentation dès que le fichier est prêt.
+  let vTok=0;
+  function playVoice(){ const my=++vTok; let el;
+    try{ el=VOICE.el||(VOICE.el=new Audio()); el.preload='auto'; if(!el.src.endsWith(meta.src)) el.src=meta.src; el.muted=VOICE.muted; }catch(_){ return; }
+    const seek=()=>{ try{ const t=Math.max(0,now()); if(t<meta.dur&&Math.abs(el.currentTime-t)>.3) el.currentTime=t; }catch(_){} };
+    let p; try{ p=el.play(); }catch(_){ VOICE.on=false; sndUI(); return; }
+    if(el.readyState>=1) seek(); else el.addEventListener('loadedmetadata',seek,{once:true});
+    if(p&&p.then) p.then(()=>{ if(my!==vTok) return; if(run.stop||intro.classList.contains('done')){ el.pause(); return; } seek(); VOICE.on=true; sndUI(); unhook(); })
+      .catch(()=>{ if(my===vTok){ VOICE.on=false; sndUI(); } }); }
+  const wake=e=>{ if(e&&e.target&&e.target.closest&&e.target.closest('#skipIntro,#introEnter')) return; if(VOICE.on||run.stop||ended||intro.classList.contains('done')) return; const t=now(); if(t<meta.dur-.6) playVoice(); };
+  const EV=['pointerdown','pointerup','touchend','click','keydown']; function unhook(){ EV.forEach(n=>removeEventListener(n,wake,true)); }
   VOICE.wake=()=>wake(null);
   function start(){ if(t0) return; meta=VOICE.meta||DEF_META; cues=meta.cues.slice().sort((a,b)=>a.t-b.t);
-    VOICE.on=false; t0=performance.now(); ci=0; intro.classList.add('started'); playVoice(0); EV.forEach(n=>addEventListener(n,wake,true)); }
+    VOICE.on=false; t0=performance.now(); ci=0; intro.classList.add('started'); playVoice(); EV.forEach(n=>addEventListener(n,wake,true)); }
   await voiceMeta;
   if(run.stop) return;
   start();
@@ -828,7 +837,9 @@ function initPage(scope){
 }
 function initFaq(scope){ $$('.faq-item',scope).forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) $$('.faq-item',scope).forEach(o=>{ if(o!==d&&o.parentNode===d.parentNode) o.open=false; }); })); }
 initPage($('#main'));
-const seen=sstore.get('td-intro');
+// robots (Google, Bing, aperçus de liens) : pas d'intro, le contenu de la page est visible tout de suite
+const BOT=navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|inspectiontool|facebookexternalhit|embedly|preview/i.test(navigator.userAgent);
+const seen=BOT||sstore.get('td-intro');
 if(seen||current!=='accueil'||!intro||document.documentElement.classList.contains('maint-on')){ if(intro){ intro.hidden=true; intro.classList.add('done'); } }
 else playIntro();
 })();
