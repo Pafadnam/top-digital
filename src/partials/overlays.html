@@ -1,0 +1,26 @@
+<a class="wa-float" href="https://wa.me/22601217181" target="_blank" rel="noopener" data-wa="Bonjour TOP Digital, j'ai un projet à vous présenter." aria-label="Écrire à TOP Digital sur WhatsApp"><svg><use href="#i-wa"/></svg><span class="wa-tip">Parler à un expert</span></a>
+
+<div class="dock" id="dock" role="region" aria-label="Présentation audio">
+  <div class="dock-top">
+    <span class="dock-spk"><span class="spk" aria-hidden="true"><svg viewBox="0 0 30 24"><rect class="cab" x="3" y="2" width="13" height="20" rx="2.6"/><circle class="tw" cx="9.5" cy="7.2" r="1.9"/><circle class="wf" cx="9.5" cy="15.2" r="4"/><circle class="dc" cx="9.5" cy="15.2" r="1.3"/><path class="w1" d="M19.6 9.4a4.2 4.2 0 0 1 0 5.6"/><path class="w2" d="M22.6 6.6a8.6 8.6 0 0 1 0 11.2"/><path class="w3" d="M25.6 3.8a13 13 0 0 1 0 16.8"/></svg></span></span><span class="ttl" id="dockTtl">Présentation · TOP Digital</span>
+    <button class="icon-btn" id="aPlay" type="button" aria-label="Mettre en pause"><svg><use href="#i-pause"/></svg></button>
+    <button class="icon-btn" id="aMute" type="button" aria-label="Couper le son"><svg><use href="#i-vol"/></svg></button>
+    <button class="icon-btn" id="aStop" type="button" aria-label="Arrêter la présentation"><svg><use href="#i-stop"/></svg></button>
+  </div>
+  <p class="cap" id="aCap" aria-live="polite"></p>
+  <div class="dock-bar" id="aSeek" role="slider" tabindex="0" aria-label="Position dans la présentation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="aBar"></span></div>
+  <p class="dock-note" id="aNote"></p>
+</div>
+
+<button class="admin-btn" id="adminBtn" type="button" hidden>Prospects <b id="adminCount">0</b></button>
+<aside class="drawer" id="drawer" aria-label="Prospects collectés" aria-hidden="true">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 style="font-size:22px">Prospects</h3><button class="icon-btn" id="drawerClose" type="button" aria-label="Fermer"><svg><use href="#i-x"/></svg></button></div>
+  <p style="color:var(--muted);font-size:13.5px">Visible par vous seul. Chaque inscription a été faite avec le consentement de la personne.</p>
+  <button class="btn btn--ghost btn--sm" id="copyEmails" type="button">Copier toutes les adresses</button>
+  <div id="leadList" style="display:flex;flex-direction:column;gap:10px"></div>
+</aside>
+
+<div class="modal" id="modal" aria-hidden="true"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div id="mShot"></div><div class="modal-body"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><span class="eyebrow" id="mTag"></span><button class="icon-btn" id="mClose" type="button" aria-label="Fermer"><svg><use href="#i-x"/></svg></button></div><h3 id="mTitle"></h3><p id="mDesc"></p><ul id="mList"></ul><a class="btn" href="/contact/" id="mCta">Je veux un projet comme celui-ci <svg class="arr"><use href="#i-arr"/></svg></a></div></div></div>
+
+<div class="cursor" id="cursor" aria-hidden="true"><b></b><i></i></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

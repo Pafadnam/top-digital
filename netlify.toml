@@ -1,46 +1,55 @@
-# TOP Digital — configuration Netlify (site statique, aucune dépendance)
-# Fichier généré : la politique de sécurité (CSP) contient l'empreinte exacte du script du site.
+# Déploiement Netlify : le site est généré dans dist/ par build.mjs (aucune dépendance à installer).
 [build]
-  publish = "."
-  # Remplace __SITE_URL__ par l'adresse réelle du site (domaine Netlify ou domaine personnalisé)
-  command = "sed -i \"s#__SITE_URL__#${URL}#g\" index.html robots.txt sitemap.xml .well-known/security.txt"
+  command = "node build.mjs"
+  publish = "dist"
 
-# ---- Limitation du nombre de requêtes (anti-robots, anti-inondation) ----
-# Au-delà de 240 requêtes par minute depuis une même adresse IP, Netlify répond 429 (trop de requêtes).
-# Une visite normale en génère environ 10 à 20 ; le seuil reste large pour les réseaux mobiles partagés.
+[build.environment]
+  NODE_VERSION = "22"
+
+# Ancienne adresse sans « www » → adresse principale (à adapter au domaine réel)
+# [[redirects]]
+#   from = "https://topdigital.bf/*"
+#   to = "https://www.topdigital.bf/:splat"
+#   status = 301
+#   force = true
+
 [[redirects]]
   from = "/*"
-  to = "/:splat"
-  status = 200
-    [redirects.rate_limit]
-    window_limit = 240
-    window_size = 60
-    aggregate_by = ["ip", "domain"]
+  to = "/404.html"
+  status = 404
 
-# ---- En-têtes de sécurité ----
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-P/3s5nWdzaSuSxUtmTLUoYCgWa+tBquk6ebUqz/YHsc=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
-    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     X-Content-Type-Options = "nosniff"
-    X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Cross-Origin-Opener-Policy = "same-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), hid=(), midi=(), magnetometer=(), gyroscope=(), accelerometer=(), display-capture=(), browsing-topics=()"
-    X-Permitted-Cross-Domain-Policies = "none"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+# JS et CSS portent un numéro de version (?v=) : cache long sans risque
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/audio/*"
+  for = "/assets/css/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# images et voix off : peuvent être régénérées sous le même nom
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
 
 [[headers]]
-  for = "/*.png"
+  for = "/assets/audio/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=86400"
 
 [[headers]]
-  for = "/og-image.jpg"
+  for = "/*.html"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=0, must-revalidate"

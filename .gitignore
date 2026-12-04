@@ -1,0 +1,12 @@
+# dépendances et site généré (Netlify reconstruit dist/ avec `node build.mjs`)
+node_modules/
+dist/
+
+# fichiers locaux
+.claude/settings.local.json
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

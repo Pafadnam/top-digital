@@ -1,0 +1,15 @@
+<!-- ================= MAINTENANCE (activé dans site.config.json) ================= -->
+<div class="maint" id="maint" role="dialog" aria-modal="true" aria-labelledby="maintTitle">
+  <script>try{if(/[?&]apercu\b/.test(location.search))sessionStorage.setItem('td-apercu','1');if(sessionStorage.getItem('td-apercu')){document.documentElement.classList.add('maint-off');}else{document.documentElement.classList.add('maint-on');}}catch(e){document.documentElement.classList.add('maint-on');}</script>
+  <div class="maint-card">
+    <img src="/assets/img/favicon.svg" alt="TOP Digital" width="72" height="72" class="maint-logo">
+    <span class="maint-dot" aria-hidden="true"></span>
+    <h2 id="maintTitle">{{M_TITLE}}</h2>
+    <p>{{M_MESSAGE}}</p>
+    {{M_RETURN}}
+    <div class="maint-ctas">
+      <a class="btn btn--wa" href="https://wa.me/{{M_WA}}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Écrire sur WhatsApp</a>
+      <a class="btn btn--ghost" href="mailto:{{M_MAIL}}">{{M_MAIL}}</a>
+    </div>
+  </div>
+</div>
